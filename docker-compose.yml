@@ -102,6 +102,7 @@ services:
       # analytics client via context — NOT NEXT_PUBLIC, so it isn't build-baked.
       # Empty disables analytics (and its consent banner).
       GA_ID: "${FRONTEND_GA_ID}"
+      CARTO_API_KEY: "${FRONTEND_CARTO_API_KEY}"
     mem_limit: "${FRONTEND_MEM_LIMIT}"
     cpus: ${FRONTEND_CPUS}
     networks:
