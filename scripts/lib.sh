@@ -12,6 +12,7 @@ declare -A DIGEST_VAR=(
   [catalog-service]=CATALOG_SERVICE_DIGEST
   [data-ingestion]=DATA_INGESTION_DIGEST
   [frontend]=FRONTEND_DIGEST
+  [admin-frontend]=ADMIN_FRONTEND_DIGEST
 )
 
 env_file() { echo "${REPO_ROOT}/environments/$1/.env"; }
@@ -31,4 +32,7 @@ require_env() {
     *) die "unknown environment '$1' (expected: prod | staging)";;
   esac
   [[ -f "$(env_file "$1")" ]] || die "missing env file: $(env_file "$1") (copy from .env.example)"
+  # Prod must start the always-on back office (admin-frontend sits behind the `admin` profile).
+  [[ "$1" != prod ]] || grep -Eq '^COMPOSE_PROFILES=([^#]*,)?admin(,|$|[[:space:]])' "$(env_file prod)" \
+    || die "environments/prod/.env must set COMPOSE_PROFILES=admin (see .env.example)"
 }

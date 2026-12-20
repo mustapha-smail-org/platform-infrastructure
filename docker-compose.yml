@@ -121,6 +121,35 @@ services:
       retries: 5
       start_period: 10s
 
+  # Back office on admin.panamespot.fr. Prod only: the prod env file sets
+  # COMPOSE_PROFILES=admin, so it is always on there and never starts in staging.
+  admin-frontend:
+    image: "${ADMIN_FRONTEND_IMAGE:-}@${ADMIN_FRONTEND_DIGEST:-}"
+    profiles: ["admin"]
+    restart: unless-stopped
+    # Secrets (SESSION_SECRET, ADMIN_*, GA_*, TELEGRAM_*), chmod 600, never in git.
+    env_file:
+      - path: "${SECRETS_DIR}/admin-frontend.env"
+        required: true
+    environment:
+      PORT: "8080"
+      PUBLIC_SITE_URL: "${FRONTEND_SITE_URL}"
+      GSC_SITE_URL: "sc-domain:panamespot.fr"
+      GATEWAY_METRICS_URL: "http://api-gateway:8080/actuator/prometheus"
+      # Map-tile health probe; same key as the public frontend.
+      CARTO_API_KEY: "${FRONTEND_CARTO_API_KEY}"
+    mem_limit: 256m
+    cpus: 0.5
+    networks:
+      internal: {}
+      edge: {}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null 2>&1 || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
 networks:
   # Per-project private network (named citypulse-<env>_internal). Service-to-
   # service traffic (frontend->gateway->catalog) lives here only.

@@ -96,6 +96,7 @@ Next:
   2. Clone platform-infrastructure into /opt/citypulse (or rsync it there).
   3. docker login ghcr.io   (read-only PAT, so the box can pull private images)
   4. Fill environments/<env>/.env and environments/<env>/secrets/, and edge/.env
+     (prod: keep COMPOSE_PROFILES=admin and add secrets/admin-frontend.env)
   5. Bring up edge, then prod:
        docker compose --env-file edge/.env -f edge/docker-compose.yml -p citypulse-edge up -d
        docker compose --env-file environments/prod/.env -p citypulse-prod up -d
