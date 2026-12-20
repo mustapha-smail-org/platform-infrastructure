@@ -12,6 +12,7 @@ declare -A DIGEST_VAR=(
   [catalog-service]=CATALOG_SERVICE_DIGEST
   [data-ingestion]=DATA_INGESTION_DIGEST
   [frontend]=FRONTEND_DIGEST
+  [admin-frontend]=ADMIN_FRONTEND_DIGEST
 )
 
 env_file() { echo "${REPO_ROOT}/environments/$1/.env"; }

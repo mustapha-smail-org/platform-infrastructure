@@ -39,3 +39,9 @@
 	import common
 	reverse_proxy frontend-staging:8080
 }
+
+# Back office: public, protected by its own password + TOTP login. No IP matcher.
+admin.panamespot.fr {
+	import common
+	reverse_proxy admin-frontend:8080
+}
