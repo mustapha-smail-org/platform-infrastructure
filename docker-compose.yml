@@ -136,6 +136,8 @@ services:
       PUBLIC_SITE_URL: "${FRONTEND_SITE_URL}"
       GSC_SITE_URL: "sc-domain:panamespot.fr"
       GATEWAY_METRICS_URL: "http://api-gateway:8080/actuator/prometheus"
+      # Map-tile health probe; same key as the public frontend.
+      CARTO_API_KEY: "${FRONTEND_CARTO_API_KEY}"
     mem_limit: 256m
     cpus: 0.5
     networks:
